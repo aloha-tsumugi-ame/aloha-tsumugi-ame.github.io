@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Apps</title>
+  <meta name="description" content="aloha-tsumugi-ame の個人開発アプリ一覧">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --sub: #6e6e73;
+      --sep: rgba(60, 60, 67, 0.18);
+      --press: #e5e5ea;
+      --chev: #c4c4c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f2f2f7;
+        --sub: #98989f;
+        --sep: rgba(84, 84, 88, 0.6);
+        --press: #2c2c2e;
+        --chev: #5a5a5f;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top) + 28px) max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 32px) max(16px, env(safe-area-inset-left));
+    }
+    h1 { font-size: 34px; font-weight: 700; letter-spacing: 0.01em; margin: 0 4px 20px; }
+    h2 {
+      font-size: 13px; font-weight: 400; color: var(--sub);
+      text-transform: uppercase; letter-spacing: 0.04em;
+      margin: 24px 16px 8px;
+    }
+    ul { list-style: none; margin: 0; padding: 0; background: var(--card); border-radius: 12px; overflow: hidden; }
+    li + li a::before {
+      content: ""; position: absolute; top: 0; right: 0; left: 72px;
+      border-top: 0.5px solid var(--sep);
+    }
+    a {
+      position: relative;
+      display: flex; align-items: center; gap: 14px;
+      min-height: 64px; padding: 10px 14px;
+      color: inherit; text-decoration: none;
+    }
+    a:active { background: var(--press); }
+    @media (hover: hover) { a:hover { background: var(--press); } }
+    .icon {
+      flex: none; width: 42px; height: 42px; border-radius: 10px;
+      display: grid; place-items: center;
+      color: #fff; font-size: 20px; font-weight: 700;
+      background: var(--c);
+    }
+    .icon svg { width: 24px; height: 24px; }
+    .body { flex: 1; min-width: 0; }
+    .name { display: block; font-size: 17px; font-weight: 500; }
+    .desc { display: block; font-size: 13px; color: var(--sub); margin-top: 1px; }
+    .chev { flex: none; width: 8px; height: 14px; color: var(--chev); }
+    footer { margin: 28px 16px 0; font-size: 12px; color: var(--sub); }
+    footer a { display: inline; padding: 0; min-height: 0; color: var(--sub); text-decoration: underline; }
+    footer a:active, footer a:hover { background: none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Apps</h1>
+
+  <!--
+    アプリを追加するときは <li> を1つコピーして、href・色(--c)・アイコン・名前・説明を書き換える。
+    アイコンは Lucide (https://lucide.dev) の SVG パスを流用している。
+  -->
+
+  <h2>暮らし</h2>
+  <ul>
+    <li>
+      <a href="https://aloha-tsumugi-ame.github.io/life-hub-site/">
+        <span class="icon" style="--c:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+        <span class="body"><span class="name">Life Hub</span><span class="desc">生活の予定・契約・手続き</span></span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://aloha-tsumugi-ame.github.io/property-agent-pages/">
+        <span class="icon" style="--c:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span>
+        <span class="body"><span class="name">Property Agent</span><span class="desc">住まい候補ダッシュボード</span></span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <h2>時間</h2>
+  <ul>
+    <li>
+      <a href="https://aloha-tsumugi-ame.github.io/day-timer/">
+        <span class="icon" style="--c:#5856d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+        <span class="body"><span class="name">24h Day Timer</span><span class="desc">今日の残り時間を24時間の円で表示</span></span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://aloha-tsumugi-ame.github.io/value_clock/">
+        <span class="icon" style="--c:#007aff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span>
+        <span class="body"><span class="name">Value Clock</span><span class="desc">時間価値を可視化する稼働コストトラッカー</span></span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <h2>英語</h2>
+  <ul>
+    <li>
+      <a href="https://aloha-tsumugi-ame.github.io/english-speaking-sentence-bank/">
+        <span class="icon" style="--c:#ff2d55"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></span>
+        <span class="body"><span class="name">Sentence Bank</span><span class="desc">英会話で使いたい英文の音読リスト</span></span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://aloha-tsumugi-ame.github.io/120expressions/">
+        <span class="icon" style="--c:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+        <span class="body"><span class="name">Expressions 120</span><span class="desc">表現・構文120選（検索・読み上げ付き）</span></span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <h2>趣味</h2>
+  <ul>
+    <li>
+      <a href="https://aloha-tsumugi-ame.github.io/geireki-map/">
+        <span class="icon" style="--c:#ff3b30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 8-9.04 9.06a2.82 2.82 0 1 0 3.98 3.98L16 12"/><circle cx="17" cy="7" r="5"/></svg></span>
+        <span class="body"><span class="name">芸歴DB</span><span class="desc">芸人の芸歴開始年・先輩後輩を探索</span></span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <footer>
+    ソース: <a href="https://github.com/aloha-tsumugi-ame">github.com/aloha-tsumugi-ame</a>
+  </footer>
+</main>
+<script>
+  // ホーム画面に追加して Web アプリとして開いた場合、同じドメインの各アプリへ遷移すると
+  // 戻るボタンが無くなるため、その時だけリンクを Safari（新しいタブ）で開く。
+  if (window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches) {
+    document.querySelectorAll('main ul a').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+  }
+</script>
+</body>
+</html>
