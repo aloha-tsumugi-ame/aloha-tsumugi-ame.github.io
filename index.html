@@ -160,9 +160,12 @@
   </footer>
 </main>
 <script>
-  // ホーム画面に追加して Web アプリとして開いた場合、同じドメインの各アプリへ遷移すると
-  // 戻るボタンが無くなるため、その時だけリンクを Safari（新しいタブ）で開く。
-  if (window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches) {
+  // 基本はリンクを新しいタブで開く。
+  // 例外はスマホのブラウザで見ている時だけ（タブが増えるより戻るボタンで戻るほうが楽なので同じタブ）。
+  // スマホでもホーム画面から Web アプリとして開いた場合は、戻るボタンが無いので新しいタブにする。
+  var standalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
+  var isPhone = window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+  if (standalone || !isPhone) {
     document.querySelectorAll('main ul a').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
   }
 </script>
